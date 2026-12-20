@@ -2,12 +2,12 @@
 
 PhishNet v2 is an anti-phishing extension for Chromium browsers and for Firefox. It examines the address of each web page that you open. PhishNet does all checks on your computer. It does not send an address to a server for a check. Protection starts immediately after installation.
 
-This repository contains the public release of version 2.3.0:
+This repository contains the public release of version 2.4.0. Version 2.4.0 repairs the PhishStats and URLhaus feeds, which both providers changed in 2025 (see Troubleshooting).
 
 | File | Contents |
 | --- | --- |
-| [`phishnet-2.3.0.zip`](phishnet-2.3.0.zip) | The compiled extension for Chromium browsers, ready to load unpacked |
-| [`phishnet-2.3.0-firefox.xpi`](phishnet-2.3.0-firefox.xpi) | The extension for Firefox 140 or later, signed by Mozilla |
+| [`phishnet-2.4.0.zip`](phishnet-2.4.0.zip) | The compiled extension for Chromium browsers, ready to load unpacked |
+| [`phishnet-2.4.0-firefox.xpi`](phishnet-2.4.0-firefox.xpi) | The extension for Firefox 140 or later, signed by Mozilla |
 | [`PhishNet-v2-Detailed-Manual-Version.pdf`](PhishNet-v2-Detailed-Manual-Version.pdf) | The full download and installation manual |
 | [`PhishNet-v2-Detailed-Manual-Version.docx`](PhishNet-v2-Detailed-Manual-Version.docx) | The same detailed manual as a Word document |
 | [`PhishNet-v2-Simple-Manual-Version.pdf`](PhishNet-v2-Simple-Manual-Version.pdf) | The short download and installation manual |
@@ -36,7 +36,7 @@ Browsers that use the Firefox engine (LibreWolf, Waterfox, Floorp, Zen) can read
 
 The manual gives each step with its expected result, and with screenshots.
 
-1. Download `phishnet-2.3.0.zip` from the [Releases page](https://github.com/aaron-c-s-ramos/PhishNet-v2-Public-Release/releases), or from the file list above. Do not download **Source code (zip)**, because it does not contain the extension folder.
+1. Download `phishnet-2.4.0.zip` from the [Releases page](https://github.com/aaron-c-s-ramos/PhishNet-v2-Public-Release/releases), or from the file list above. Do not download **Source code (zip)**, because it does not contain the extension folder.
 2. Make a folder that you will keep, for example `C:\PhishNet`. Extract the contents of the ZIP file into it. Make sure that `manifest.json` is directly in the folder.
 3. Open the extensions page of your browser:
 
@@ -57,7 +57,7 @@ The manual gives each step with its expected result, and with screenshots.
 
 ## Install in Firefox
 
-1. Download `phishnet-2.3.0-firefox.xpi` from the [Releases page](https://github.com/aaron-c-s-ramos/PhishNet-v2-Public-Release/releases), or from the file list above.
+1. Download `phishnet-2.4.0-firefox.xpi` from the [Releases page](https://github.com/aaron-c-s-ramos/PhishNet-v2-Public-Release/releases), or from the file list above.
 2. In Firefox, open `about:addons`. Click the gear icon, then click **Install Add-on From File**, and select the file.
 3. Click **Add**.
 4. Click **PhishNet**, then the **Details** tab. Set **Run in Private Windows** to **Allow**. If this setting is off, PhishNet does not examine pages in private windows.
@@ -86,7 +86,9 @@ Mozilla signed this package, thus Firefox keeps PhishNet after a restart.
 | Private windows show no warnings. | Set **Allow in Incognito** to on. In Firefox, set **Run in Private Windows** to **Allow**. |
 | Firefox does not accept the file. | Update Firefox to version 140 or later, and install the `.xpi` file, not the ZIP file. |
 | The PhishNet window shows **Website access**. | Click **Allow access to websites**, then accept the browser prompt. |
-| A feed shows no entries after one minute. | Click **Refresh now**. Make sure that your network does not block `raw.githubusercontent.com`, `openphish.com`, `data.phishtank.com`, `phishstats.info`, or `urlhaus.abuse.ch`. |
+| A feed shows no entries after one minute. | Click **Refresh now**. Make sure that your network does not block `raw.githubusercontent.com`, `openphish.com`, `data.phishtank.com`, or `api.phishstats.info`. |
+| PhishStats shows fewer entries than the other feeds. | PhishNet reads PhishStats through its public API, at most 2 requests of 100 entries for each hour. The list grows with each poll. |
+| URLhaus shows **Not available**. | URLhaus needs a personal key since 2025-06-30, thus PhishNet cannot download it directly. PhishNet gets URLhaus only through a community gateway that relays it. The other four feeds and the classifier still protect you. |
 
 The manual has the full troubleshooting table.
 
@@ -101,11 +103,11 @@ The manual has the full troubleshooting table.
 The SHA-256 checksums are:
 
 ```
-292d88102a9ff08b29240e51a30c16277082a271498ebe8f1d5ccea2aacc9f18  phishnet-2.3.0.zip
-7da512587c2f043aeaa7eea7e9f9bbbca9f120e7c438a23e29128ee1f48b1967  phishnet-2.3.0-firefox.xpi
+4970cb17e8d3b0c13e1076748e5e1e17e2caba1fbf2ddb52a049382b1ac092b4  phishnet-2.4.0.zip
+7c260c021fa0dcef548f91a4fcd272996a14e796295e33487cb80d81e751433a  phishnet-2.4.0-firefox.xpi
 ```
 
-On Windows, open PowerShell in the download folder and type `Get-FileHash phishnet-2.3.0.zip`. On macOS or Linux, type `shasum -a 256 phishnet-2.3.0.zip`. Use the same command for the `.xpi` file.
+On Windows, open PowerShell in the download folder and type `Get-FileHash phishnet-2.4.0.zip`. On macOS or Linux, type `shasum -a 256 phishnet-2.4.0.zip`. Use the same command for the `.xpi` file.
 
 ## Publish a new release (maintainers)
 
