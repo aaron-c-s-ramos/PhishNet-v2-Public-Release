@@ -2,12 +2,20 @@
 
 PhishNet v2 is an anti-phishing extension for Chromium browsers and for Firefox. It examines the address of each web page that you open. PhishNet does all checks on your computer. It does not send an address to a server for a check. Protection starts immediately after installation.
 
-This repository contains the public release of version 2.4.1. Version 2.4.1 corrects the block counter, which sometimes did not count a page that PhishNet blocked. Version 2.4.0 repaired the PhishStats and URLhaus feeds, which both providers changed in 2025 (see Troubleshooting).
+This repository contains the public release of version 2.4.2. Version 2.4.0 repaired the PhishStats and URLhaus feeds, which both providers changed in 2025 (see Troubleshooting). Version 2.4.1 corrected the block counter.
+
+Version 2.4.2 makes these changes:
+
+- Tracking tags in a link, for example `utm_source` or `fbclid`, no longer increase the risk score.
+- The browser stops a listed host at the network level, before it sends a request to that host.
+- After a block, the PhishNet window shows the blocked address, the score, and the name of the list.
+- The PhishNet window shows a message when the lists cannot update.
+- PhishNet counts each visit one time only.
 
 | File | Contents |
 | --- | --- |
-| [`phishnet-2.4.1.zip`](phishnet-2.4.1.zip) | The compiled extension for Chromium browsers, ready to load unpacked |
-| [`phishnet-2.4.1-firefox.xpi`](phishnet-2.4.1-firefox.xpi) | The extension for Firefox 140 or later, signed by Mozilla |
+| [`phishnet-2.4.2.zip`](phishnet-2.4.2.zip) | The compiled extension for Chromium browsers, ready to load unpacked |
+| [`phishnet-2.4.2-firefox.xpi`](phishnet-2.4.2-firefox.xpi) | The extension for Firefox 140 or later, signed by Mozilla |
 | [`PhishNet-v2-Detailed-Manual-Version.pdf`](PhishNet-v2-Detailed-Manual-Version.pdf) | The full download and installation manual |
 | [`PhishNet-v2-Detailed-Manual-Version.docx`](PhishNet-v2-Detailed-Manual-Version.docx) | The same detailed manual as a Word document |
 | [`PhishNet-v2-Simple-Manual-Version.pdf`](PhishNet-v2-Simple-Manual-Version.pdf) | The short download and installation manual |
@@ -36,7 +44,7 @@ Browsers that use the Firefox engine (LibreWolf, Waterfox, Floorp, Zen) can read
 
 The manual gives each step with its expected result, and with screenshots.
 
-1. Download `phishnet-2.4.1.zip` from the [Releases page](https://github.com/aaron-c-s-ramos/PhishNet-v2-Public-Release/releases), or from the file list above. Do not download **Source code (zip)**, because it does not contain the extension folder.
+1. Download `phishnet-2.4.2.zip` from the [Releases page](https://github.com/aaron-c-s-ramos/PhishNet-v2-Public-Release/releases), or from the file list above. Do not download **Source code (zip)**, because it does not contain the extension folder.
 2. Make a folder that you will keep, for example `C:\PhishNet`. Extract the contents of the ZIP file into it. Make sure that `manifest.json` is directly in the folder.
 3. Open the extensions page of your browser:
 
@@ -57,7 +65,7 @@ The manual gives each step with its expected result, and with screenshots.
 
 ## Install in Firefox
 
-1. Download `phishnet-2.4.1-firefox.xpi` from the [Releases page](https://github.com/aaron-c-s-ramos/PhishNet-v2-Public-Release/releases), or from the file list above.
+1. Download `phishnet-2.4.2-firefox.xpi` from the [Releases page](https://github.com/aaron-c-s-ramos/PhishNet-v2-Public-Release/releases), or from the file list above.
 2. In Firefox, open `about:addons`. Click the gear icon, then click **Install Add-on From File**, and select the file.
 3. Click **Add**.
 4. Click **PhishNet**, then the **Details** tab. Set **Run in Private Windows** to **Allow**. If this setting is off, PhishNet does not examine pages in private windows.
@@ -103,18 +111,18 @@ The manual has the full troubleshooting table.
 The SHA-256 checksums are:
 
 ```
-0753997b7d6b2ea408064d90b0144bd7a224fd7e4742f5179edcf3e9e281ad44  phishnet-2.4.1.zip
-0fff31000133dc8958a2c23a2c06e6eac14a4c13bfc5cbc6469e3a20c16247d8  phishnet-2.4.1-firefox.xpi
+d4d44cc4bf198cd5388c4d9625c10181ee2e713ddcf59d4c50aea37f48c306d5  phishnet-2.4.2.zip
+6d3ca7015f1c4dd4f04cb0fdc1a04f357513a8e9a9aa8cf87a2262a85607cc94  phishnet-2.4.2-firefox.xpi
 ```
 
-On Windows, open PowerShell in the download folder and type `Get-FileHash phishnet-2.4.1.zip`. On macOS or Linux, type `shasum -a 256 phishnet-2.4.1.zip`. Use the same command for the `.xpi` file.
+On Windows, open PowerShell in the download folder and type `Get-FileHash phishnet-2.4.2.zip`. On macOS or Linux, type `shasum -a 256 phishnet-2.4.2.zip`. Use the same command for the `.xpi` file.
 
 ## Publish a new release (maintainers)
 
 1. Put the new `phishnet-<version>.zip` from the PhishNet v2 project in the root of this repository. For Firefox, also put the signed `phishnet-<version>-firefox.xpi` from addons.mozilla.org there. Update the manuals and this README if necessary. Commit to `main`.
 2. Start the Release workflow in one of two ways:
    - From your own computer, push a tag: `git tag v<version>`, then `git push origin v<version>`.
-   - In the web interface, open **Actions** > **Release** > **Run workflow**, select `main`, and type the version without the `v`, for example `2.4.1`. The run makes the tag itself.
+   - In the web interface, open **Actions** > **Release** > **Run workflow**, select `main`, and type the version without the `v`, for example `2.4.2`. The run makes the tag itself.
 3. The run does a check of the ZIP file. The file must exist, must be a valid archive, and its `manifest.json` must have the same version. When the `.xpi` file is present, it must have the same version and a Mozilla signature. Then the run publishes the release with the files attached.
 
 The run stops when a release for that version already exists.
